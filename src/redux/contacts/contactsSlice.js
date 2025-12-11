@@ -19,20 +19,17 @@ const handleRejected = (state, action) => {
 const contactsSlice = createSlice({
   name: 'contacts',
   initialState,
-  // reducer was replaced by extraReducer to be used when using createAsyncThunk
   extraReducers: builder => {
     builder
-      // Pending
+
       .addCase(fetchContacts.pending, handlePending)
       .addCase(addContact.pending, handlePending)
       .addCase(deleteContact.pending, handlePending)
 
-      // Rejected
       .addCase(fetchContacts.rejected, handleRejected)
       .addCase(addContact.rejected, handleRejected)
       .addCase(deleteContact.rejected, handleRejected)
 
-      // Fulfilled
       .addCase(addContact.fulfilled, (state, action) => {
         state.isLoading = false;
         state.error = null;
